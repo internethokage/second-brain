@@ -1,63 +1,67 @@
-# 2nd Brain — Document Viewer
+# 2nd Brain
 
-Tre's second brain — a Next.js app that reads Markdown docs from the `brain/` folder and renders them in a clean, dark Obsidian-meets-Linear interface.
+Tre's personal knowledge base viewer — built by Hex 🔷.
 
-## Stack
+**Obsidian meets Linear**: dark navy sidebar, clean content area, purple/indigo accents.
 
-- **Next.js 14+** App Router + TypeScript
-- **Tailwind CSS** — dark theme
-- **gray-matter** — YAML frontmatter parsing
-- **react-markdown** + **remark-gfm** — markdown rendering
-- **rehype-highlight** — syntax highlighting
+## Features
 
-## Getting Started
+- 📁 Document list grouped by category (journal, concepts, projects, research)
+- 📖 Markdown rendering with syntax highlighting (Shiki)
+- 🔍 Search by title, tags, content excerpt
+- 🏷️ Tag filtering
+- 📄 YAML frontmatter support (title, date, tags)
+- ⚡ Next.js 14 App Router, TypeScript, Tailwind CSS
+
+## Quick Start
 
 ```bash
-cd brain-app
+# Install dependencies
 npm install
-npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000).
+# Run dev server
+npm run dev
+# → http://localhost:3000
+```
 
 ## Configuration
 
-Set `BRAIN_DOCS_PATH` in `.env.local` to point to your brain folder:
+Copy `.env.example` to `.env.local` and set `BRAIN_DIR`:
 
+```env
+BRAIN_DIR=/path/to/your/brain/folder
 ```
-BRAIN_DOCS_PATH=/Users/you/.openclaw/workspace/brain
-```
 
-Defaults to `../brain` (sibling of brain-app/).
+The default is `../brain` (the `brain/` folder next to this app).
 
-## Folder Structure
+## Brain Doc Format
+
+Docs are markdown files in the brain directory:
 
 ```
 brain/
-  journal/        → Daily entries (sorted by date)
-  concepts/       → Deep dives and ideas
-  projects/       → Living project docs
-  research/       → Research notes
+  journal/     # Daily entries
+  concepts/    # Deep dives
+  projects/    # Project docs
+  research/    # Research notes
 ```
 
-## Frontmatter
-
-Docs support YAML frontmatter:
+Optional frontmatter:
 
 ```yaml
 ---
-title: "My Doc Title"
+title: "My Document"
 date: 2026-02-12
 tags: [tag1, tag2]
 category: concepts
 ---
 ```
 
-## Features
+## Stack
 
-- 📂 Sidebar grouped by category (journal, projects, concepts, research)
-- 🔍 Full-text search across title + content + tags
-- 🏷 Tag filtering — click a tag to filter
-- 📖 Collapsible category sections
-- ✨ Syntax highlighting for code blocks
-- 📱 Responsive layout
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **gray-matter** — frontmatter parsing
+- **react-markdown** + **remark-gfm** — markdown rendering
+- **shiki** — syntax highlighting
